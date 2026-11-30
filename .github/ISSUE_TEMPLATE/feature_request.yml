@@ -1,0 +1,69 @@
+name: Feature request
+description: Suggest a new feature or improvement for VCD Reviewer
+title: "[feature] "
+labels: ["soc-s1", "type:feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature!
+
+        Please check the issue list first to avoid duplicates.
+        > ⚠️ **Note for FOSSSoC Participants:** Mentors must approve the proposal and assign a `level:*` label before coding begins.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence — what should VCD Reviewer be able to do?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: How hard do you think this is?
+      options:
+        - easy
+        - medium
+        - hard
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of work is this?
+      options:
+        - feature
+        - docs
+        - test
+        - refactor
+        - devex
+        - performance
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which problem does this solve?
+      description: Describe the use case, not just the implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the tool do instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Examples of the CLI flags or output you would like to see.
+    validations:
+      required: false
+

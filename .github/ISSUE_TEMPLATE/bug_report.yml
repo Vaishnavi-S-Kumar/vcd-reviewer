@@ -1,0 +1,79 @@
+name: Bug report
+description: Report something that VCD Reviewer does not do the way it should
+title: "[bug] "
+labels: ["soc-s1", "type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+
+        Please fill in every section — an empty section slows the review down.
+        > ⚠️ **Note for FOSSSoC Participants:** A mentor must review your issue and add the `level:*` label before this issue can be claimed with `/claim`.
+
+  - type: input
+    id: version
+    attributes:
+      label: VCD Reviewer version
+      description: The output of `python3 vcd-reviewer.py -v`
+      placeholder: vcd-reviewer 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: The output of `python3 --version`
+      placeholder: Python 3.12.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: How hard do you think the fix is?
+      description: |
+        `easy` - a small change in one place, `medium` - several places or edge
+        cases, `hard` - parser architecture, large VCD performance, or multi-bit logic.
+      options:
+        - easy
+        - medium
+        - hard
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see? Include the exact terminal output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can somebody else see it?
+      description: |
+        The exact commands and sample VCD snippet needed to reproduce the issue.
+      placeholder: |
+        python3 vcd-reviewer.py --load examples/sample.vcd
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, logs, or sample `.vcd` snippets.
+    validations:
+      required: false
+
